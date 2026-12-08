@@ -57,6 +57,22 @@ and put handles in `config.py` → `CHANNEL_HANDLES = ["@3blue1brown"]`.
 
 ---
 
+## Transcript of any video (PDF / Word)
+
+Separate from search: works for **any** YouTube video, not only the indexed ones.
+
+```bat
+python export_transcript.py https://www.youtube.com/watch?v=VIDEO_ID
+python export_transcript.py <link> --format pdf
+python export_transcript.py <link> --format docx
+```
+
+Files go to `exports\`. Or use the **Get transcript** tab in `streamlit run app.py`.
+
+The file has the title, channel and link at the top, then the transcript in paragraphs, each with a `[mm:ss]` timestamp. Videos with captions turned off have no transcript to export. For Telugu or Hindi transcripts, use the Word file: it shows every language correctly.
+
+---
+
 ## How to study it (suggested order)
 
 1. **config.py**: every knob in one place. Read it first.
