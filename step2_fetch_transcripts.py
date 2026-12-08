@@ -11,6 +11,7 @@ search results can jump straight to that moment.
 
 Notes
 - Already-downloaded videos are skipped, so you can stop and re-run anytime.
+- If YouTube blocks the IP, it pauses and retries (see config.py) before giving up.
 - Run this on YOUR laptop. YouTube often blocks cloud/server IPs.
 - Videos with captions turned off are skipped (Whisper could handle those
   later, but it is slow on CPU, so it is not part of this first version).
@@ -38,7 +39,10 @@ def main():
     api = YouTubeTranscriptApi()
 
     ok = skipped = failed = 0
-    for i, v in enumerate(videos, 1):
+    blocks = 0                  # how many times YouTube has blocked us this run
+    queue = list(enumerate(videos, 1))
+    while queue:
+        i, v = queue.pop(0)
         vid = v["video_id"]
         out_path = config.TRANSCRIPTS_DIR / f"{vid}.json"
         if out_path.exists():
@@ -64,14 +68,22 @@ def main():
             failed += 1
             print(f"[{i}/{len(videos)}] none  {vid}  (no captions)")
         except (RequestBlocked, IpBlocked):
-            print("\n! YouTube is blocking this IP. Wait a while, or run from a "
-                  "home connection. Progress so far is saved.")
-            break
+            blocks += 1
+            if blocks > config.BLOCK_RETRIES:
+                print("\n! Still blocked after several pauses. Run this again later "
+                      "— finished videos are skipped, so it continues from here.")
+                break
+            mins = config.BLOCK_PAUSE_SECONDS / 60
+            print(f"\n! YouTube is blocking this IP. Pausing {mins:.0f} min, then "
+                  f"retrying (pause {blocks} of {config.BLOCK_RETRIES}) ...")
+            time.sleep(config.BLOCK_PAUSE_SECONDS)
+            queue.insert(0, (i, v))   # try the same video again after the pause
+            continue
         except Exception as e:
             failed += 1
             print(f"[{i}/{len(videos)}] error {vid}: {e}")
 
-        time.sleep(0.5)   # be polite — fast bursts get IPs blocked
+        time.sleep(config.SECONDS_BETWEEN_VIDEOS)   # fast bursts get IPs blocked
 
     print(f"\nDone. new={ok}  already_had={skipped}  no_transcript/error={failed}")
 

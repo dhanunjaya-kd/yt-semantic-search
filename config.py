@@ -25,6 +25,11 @@ YOUTUBE_API_KEY = os.getenv("YOUTUBE_API_KEY", "")
 
 # ---------- Step 2: transcripts ----------
 LANGUAGES = ["en", "en-US", "en-GB", "hi", "te"]  # tried in this order
+# YouTube blocks IPs that fetch too fast. Wait this long between videos.
+SECONDS_BETWEEN_VIDEOS = 2.0
+# When blocked: pause this long, then try again, up to this many times.
+BLOCK_PAUSE_SECONDS = 180
+BLOCK_RETRIES = 3
 
 # ---------- Step 3: chunking ----------
 # Each chunk covers ~45 seconds of speech. Consecutive chunks overlap by
