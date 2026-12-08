@@ -4,3 +4,7 @@ data/
 chroma_db/
 .env
 exports/
+
+# Streamlit agent skills (local symlinks, not for git)
+.agents/
+.claude/
