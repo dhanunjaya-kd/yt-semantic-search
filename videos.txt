@@ -1,0 +1,6 @@
+# One YouTube URL or video ID per line. Lines starting with # are ignored.
+# Replace these examples with the videos you want to search.
+https://www.youtube.com/watch?v=aircAruvnKk
+https://www.youtube.com/watch?v=IHZwWFHWa-w
+https://youtu.be/Ilg3gGewQ5U
+wjZofJX0v4M

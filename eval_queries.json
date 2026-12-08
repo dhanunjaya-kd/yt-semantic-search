@@ -1,0 +1,14 @@
+[
+  {
+    "query": "what is a neural network made of",
+    "relevant_video_ids": ["aircAruvnKk"]
+  },
+  {
+    "query": "how does a network learn by adjusting weights",
+    "relevant_video_ids": ["IHZwWFHWa-w", "Ilg3gGewQ5U"]
+  },
+  {
+    "query": "attention mechanism in transformers",
+    "relevant_video_ids": ["wjZofJX0v4M"]
+  }
+]
