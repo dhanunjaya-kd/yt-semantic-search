@@ -64,7 +64,10 @@ def chunk_snippets(snippets: list[dict]) -> list[dict]:
 
 
 def main():
-    files = sorted(config.TRANSCRIPTS_DIR.glob("*.json"))
+    # Only chunk the videos in the CURRENT list (data/videos.json). Transcripts
+    # from older lists stay on disk but are left out of the index.
+    wanted = {v["video_id"] for v in json.loads(config.VIDEOS_FILE.read_text(encoding="utf-8"))}
+    files = sorted(f for f in config.TRANSCRIPTS_DIR.glob("*.json") if f.stem in wanted)
     total = 0
     with open(config.CHUNKS_FILE, "w", encoding="utf-8") as out:
         for f in files:

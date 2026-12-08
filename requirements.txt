@@ -3,3 +3,4 @@ sentence-transformers>=3.0
 chromadb>=1.0
 streamlit>=1.40
 requests
+yt-dlp

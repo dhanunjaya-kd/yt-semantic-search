@@ -1,6 +1,37 @@
-# One YouTube URL or video ID per line. Lines starting with # are ignored.
-# Replace these examples with the videos you want to search.
-https://www.youtube.com/watch?v=aircAruvnKk
-https://www.youtube.com/watch?v=IHZwWFHWa-w
-https://youtu.be/Ilg3gGewQ5U
-wjZofJX0v4M
+# What to index. One entry per line. Lines starting with # are ignored.
+#
+# Three kinds of lines are understood:
+#   1. A single video        https://www.youtube.com/watch?v=VIDEO_ID   (or just the ID)
+#   2. A playlist / channel  https://www.youtube.com/playlist?list=...  | 30
+#                            https://www.youtube.com/@ChannelName/videos | 40
+#   3. A YouTube search      search: your topic here | 10
+#
+# The number after | is how many videos to take from that line (default 20).
+# Change topics freely, then re-run steps 1 to 4.
+
+# ---------- SQL ----------
+search: SQL joins explained for data analysts | 10
+search: SQL window functions tutorial | 10
+search: SQL CTE and subqueries tutorial | 8
+search: SQL group by having aggregate functions | 8
+
+# ---------- Excel ----------
+search: Excel pivot tables tutorial | 8
+search: Excel XLOOKUP and formulas for data analysis | 8
+search: Excel data cleaning tutorial | 6
+
+# ---------- Power BI / Tableau ----------
+search: Power BI DAX tutorial for beginners | 10
+search: Power BI data modeling star schema relationships | 8
+search: Tableau dashboard tutorial | 8
+
+# ---------- Python ----------
+search: pandas data cleaning tutorial python | 10
+search: exploratory data analysis python project | 8
+
+# ---------- Statistics and career ----------
+search: statistics for data analysts hypothesis testing | 8
+search: data analyst interview questions and answers | 8
+
+# ---------- A full channel ----------
+https://www.youtube.com/@AlexTheAnalyst/videos | 40

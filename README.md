@@ -36,7 +36,16 @@ The first run of step 4 downloads the embedding model (~90 MB). After that it wo
 | 6 | `streamlit run app.py` | search web page with the video player |
 | 7 | `python evaluate.py` | precision@5 and latency |
 
-Start with the 4 sample videos in `videos.txt`, then replace them with your own.
+`videos.txt` is set up for **data analysis**: searches for SQL, Excel, Power BI, Tableau, pandas, statistics and interview topics, plus the Alex The Analyst channel (about 150 videos). Edit the lines to change topics, then re-run steps 1–4.
+
+Line types in `videos.txt`:
+
+```
+https://www.youtube.com/watch?v=VIDEO_ID          one video
+https://www.youtube.com/playlist?list=... | 30    a playlist (30 videos)
+https://www.youtube.com/@Channel/videos | 40      a channel's latest 40
+search: SQL window functions | 10                 top 10 search results
+```
 
 **Many videos from a channel:** get a free YouTube Data API key (Google Cloud Console → enable "YouTube Data API v3" → Credentials → API key), then:
 

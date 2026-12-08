@@ -29,6 +29,24 @@ def main():
     engine.search("warm up")   # first call is slower (caches warming); don't count it
 
     precisions, latencies = [], []
+    unlabelled = [t for t in tests if not t["relevant_video_ids"]]
+    tests = [t for t in tests if t["relevant_video_ids"]]
+
+    if unlabelled:
+        print("These queries have no answers labelled yet. Their top results are")
+        print("below: open them, and copy the IDs of the videos that really answer")
+        print("the question into eval_queries.json.\n")
+        for t in unlabelled:
+            results, _ = engine.search(t["query"], K)
+            print(f"? {t['query']}")
+            for r in results:
+                print(f"    {r['video_id']}  [{r['score']}] {r['title'][:60]} @ {r['timestamp']}")
+            print()
+
+    if not tests:
+        print("No labelled queries yet — label some, then run again.")
+        return
+
     for t in tests:
         results, ms = engine.search(t["query"], K)
         relevant = set(t["relevant_video_ids"])

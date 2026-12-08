@@ -1,14 +1,10 @@
 [
-  {
-    "query": "what is a neural network made of",
-    "relevant_video_ids": ["aircAruvnKk"]
-  },
-  {
-    "query": "how does a network learn by adjusting weights",
-    "relevant_video_ids": ["IHZwWFHWa-w", "Ilg3gGewQ5U"]
-  },
-  {
-    "query": "attention mechanism in transformers",
-    "relevant_video_ids": ["wjZofJX0v4M"]
-  }
+  {"query": "difference between inner join and left join", "relevant_video_ids": []},
+  {"query": "how to rank rows within each group", "relevant_video_ids": []},
+  {"query": "summarise sales by region in a spreadsheet", "relevant_video_ids": []},
+  {"query": "what is a measure versus a calculated column", "relevant_video_ids": []},
+  {"query": "how to handle missing values in a dataframe", "relevant_video_ids": []},
+  {"query": "what does a p-value tell you", "relevant_video_ids": []},
+  {"query": "fact table and dimension table", "relevant_video_ids": []},
+  {"query": "lookup a value from another table in Excel", "relevant_video_ids": []}
 ]
